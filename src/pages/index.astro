@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import heroImage from "../assets/images/lounge-hair-hero.jpg";
+import cuttingImage from "../assets/images/lounge-hair-cutting.jpg";
+import stylingImage from "../assets/images/lounge-hair-styling.jpg";
 import { site } from "../data/site";
 
 const navItems = [
@@ -10,6 +12,7 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "Haarverzorging"];
 ---
 
 <BaseLayout title={site.company}>
@@ -86,6 +89,82 @@ const navItems = [
             loading="eager"
             decoding="async"
           />
+        </div>
+      </section>
+
+      <section class="treatments" id="behandelingen" aria-labelledby="treatments-title">
+        <div class="treatments-intro">
+          <p class="section-label">ONZE BEHANDELINGEN</p>
+          <h2 id="treatments-title">
+            <span>Verzorging</span>
+            <span>die past bij</span>
+            <em>jouw haar.</em>
+          </h2>
+          <p>
+            Van een frisse knipbeurt tot kleur en styling. Iedere behandeling begint met persoonlijk advies.
+          </p>
+        </div>
+
+        <div class="treatments-showcase">
+          <div class="treatments-image">
+            <img
+              src={cuttingImage.src}
+              alt="Close-up van een knipbehandeling"
+              width={cuttingImage.width}
+              height={cuttingImage.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <ol class="treatments-list" aria-label="Behandelingen">
+            {
+              treatments.map((treatment, index) => (
+                <li>
+                  <a href={`tel:${site.phone.replaceAll(" ", "")}`}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{treatment}</strong>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="treatments-actions">
+            <a class="button button-primary" href={`tel:${site.phone.replaceAll(" ", "")}`}>
+              Bel voor een afspraak
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="over" aria-labelledby="about-title">
+        <div class="about-media">
+          <img
+            src={stylingImage.src}
+            alt="Stylingbehandeling bij Lounge Hair"
+            width={stylingImage.width}
+            height={stylingImage.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="about-content">
+          <p class="section-label about-label">OVER LOUNGE HAIR</p>
+          <h2 id="about-title">
+            Persoonlijke aandacht.
+            <span>Een resultaat dat bij je past.</span>
+          </h2>
+          <p>
+            Bij Lounge Hair staat persoonlijk advies centraal. Iedere behandeling wordt afgestemd op jouw haar, stijl
+            en wensen.
+          </p>
+          <ul class="about-values">
+            <li>Persoonlijk advies</li>
+            <li>Rustige salonervaring</li>
+            <li>Verzorgde afwerking</li>
+          </ul>
         </div>
       </section>
     </main>
