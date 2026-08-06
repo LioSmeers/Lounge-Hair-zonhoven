@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import heroImage from "../assets/images/lounge-hair-hero.jpg";
+import { site } from "../data/site";
+
+const navItems = [
+  { label: "Behandelingen", href: "#behandelingen" },
+  { label: "Over Lounge Hair", href: "#over" },
+  { label: "Salon", href: "#salon" },
+  { label: "Contact", href: "#contact" },
+];
+
+---
+
+<BaseLayout title={site.company}>
+  <div class="page-shell">
+    <header class="site-header" data-header>
+      <a class="brand" href="/" aria-label="Lounge Hair home">Lounge Hair</a>
+
+      <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+        {
+          navItems.map((item) => (
+            <a class="nav-link" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a class="appointment-link desktop-appointment" href={`tel:${site.phone.replaceAll(" ", "")}`}>
+        Maak een afspraak
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        data-menu-toggle
+      >
+        <span>Menu</span>
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobiele navigatie" hidden data-mobile-nav>
+        {
+          navItems.map((item) => (
+            <a class="mobile-nav-link" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+        <a class="appointment-link mobile-appointment" href={`tel:${site.phone.replaceAll(" ", "")}`}>
+          Maak een afspraak
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="hero-label">KAPSALON IN ZONHOVEN</p>
+          <h1 id="hero-title">
+            Mooi haar.
+            <span>Persoonlijk voor jou.</span>
+          </h1>
+          <p class="hero-copy">
+            Persoonlijk advies, professionele verzorging en een resultaat dat bij je past.
+          </p>
+          <div class="hero-actions" aria-label="Acties">
+            <a class="button button-primary" href={`tel:${site.phone.replaceAll(" ", "")}`}>
+              Bel voor een afspraak
+            </a>
+            <a class="button button-secondary" href="#behandelingen">
+              Ontdek onze behandelingen
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src={heroImage.src}
+            alt="Interieur van Lounge Hair kapsalon"
+            width={heroImage.width}
+            height={heroImage.height}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const header = document.querySelector("[data-header]");
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const mobileNav = document.querySelector("[data-mobile-nav]");
+
+    const closeMenu = () => {
+      if (!(toggle instanceof HTMLButtonElement) || !(mobileNav instanceof HTMLElement)) return;
+
+      toggle.setAttribute("aria-expanded", "false");
+      mobileNav.hidden = true;
+    };
+
+    if (header instanceof HTMLElement && toggle instanceof HTMLButtonElement && mobileNav instanceof HTMLElement) {
+      toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        mobileNav.hidden = isOpen;
+      });
+
+      mobileNav.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!header.contains(event.target as Node)) {
+          closeMenu();
+        }
+      });
+    }
+  </script>
+</BaseLayout>
