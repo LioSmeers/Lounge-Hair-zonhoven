@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import heroImage from "../assets/images/lounge-hair-hero.jpg";
 import cuttingImage from "../assets/images/lounge-hair-cutting.jpg";
 import stylingImage from "../assets/images/lounge-hair-styling.jpg";
+import colorImage from "../assets/images/lounge-hair-color.jpg";
+import treatmentImage from "../assets/images/lounge-hair-treatment.jpg";
 import { site } from "../data/site";
 
 const navItems = [
@@ -13,6 +15,13 @@ const navItems = [
 ];
 
 const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "Haarverzorging"];
+const processSteps = [
+  "Bel voor een afspraak",
+  "Bespreek je wensen",
+  "Ontvang persoonlijk advies",
+  "Geniet van het resultaat",
+];
+const routeUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
 ---
 
 <BaseLayout title={site.company}>
@@ -61,7 +70,7 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
+        <div class="hero-content" data-reveal>
           <p class="hero-label">KAPSALON IN ZONHOVEN</p>
           <h1 id="hero-title">
             Mooi haar.
@@ -80,8 +89,10 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
           </div>
         </div>
 
-        <div class="hero-media">
+        <div class="hero-media" data-reveal data-image-reveal>
           <img
+            class="depth-image"
+            data-depth="14"
             src={heroImage.src}
             alt="Interieur van Lounge Hair kapsalon"
             width={heroImage.width}
@@ -93,7 +104,7 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
       </section>
 
       <section class="treatments" id="behandelingen" aria-labelledby="treatments-title">
-        <div class="treatments-intro">
+        <div class="treatments-intro" data-reveal>
           <p class="section-label">ONZE BEHANDELINGEN</p>
           <h2 id="treatments-title">
             <span>Verzorging</span>
@@ -105,9 +116,11 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
           </p>
         </div>
 
-        <div class="treatments-showcase">
-          <div class="treatments-image">
+        <div class="treatments-showcase" data-reveal>
+          <div class="treatments-image" data-image-reveal>
             <img
+              class="depth-image"
+              data-depth="10"
               src={cuttingImage.src}
               alt="Close-up van een knipbehandeling"
               width={cuttingImage.width}
@@ -139,8 +152,10 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
       </section>
 
       <section class="about" id="over" aria-labelledby="about-title">
-        <div class="about-media">
+        <div class="about-media" data-reveal data-image-reveal>
           <img
+            class="depth-image"
+            data-depth="12"
             src={stylingImage.src}
             alt="Stylingbehandeling bij Lounge Hair"
             width={stylingImage.width}
@@ -150,7 +165,7 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
           />
         </div>
 
-        <div class="about-content">
+        <div class="about-content" data-reveal>
           <p class="section-label about-label">OVER LOUNGE HAIR</p>
           <h2 id="about-title">
             Persoonlijke aandacht.
@@ -167,13 +182,180 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
           </ul>
         </div>
       </section>
+
+      <section class="salon" id="salon" aria-labelledby="salon-title">
+        <div class="salon-intro" data-reveal>
+          <p class="section-label">HET SALON</p>
+          <h2 id="salon-title">
+            Een rustige plek
+            <span>voor jouw haar.</span>
+          </h2>
+          <p>Persoonlijke aandacht, professioneel advies en tijd voor een verzorgd resultaat.</p>
+        </div>
+
+        <div class="salon-collage" aria-label="Sfeerbeelden van Lounge Hair" data-reveal>
+          <figure class="salon-photo salon-photo-large" data-image-reveal>
+            <img
+              class="depth-image"
+              data-depth="16"
+              src={colorImage.src}
+              alt="Verzorgd gekleurd haar in de salon"
+              width={colorImage.width}
+              height={colorImage.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="salon-photo salon-photo-small salon-photo-treatment" data-image-reveal>
+            <img
+              class="depth-image"
+              data-depth="8"
+              src={treatmentImage.src}
+              alt="Rustige salonbehandeling bij Lounge Hair"
+              width={treatmentImage.width}
+              height={treatmentImage.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="salon-photo salon-photo-small salon-photo-space" data-image-reveal>
+            <img
+              class="depth-image"
+              data-depth="10"
+              src={heroImage.src}
+              alt="Interieur en salonruimte van Lounge Hair"
+              width={heroImage.width}
+              height={heroImage.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <a class="text-link" href="#behandelingen">Bekijk onze behandelingen</a>
+      </section>
+
+      <section class="process" aria-labelledby="process-title">
+        <div class="process-heading" data-reveal>
+          <p class="section-label">WERKWIJZE</p>
+          <h2 id="process-title">Zo verloopt jouw afspraak.</h2>
+        </div>
+
+        <ol class="process-list" data-reveal>
+          {
+            processSteps.map((step, index) => (
+              <li>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-details" data-reveal>
+          <p class="section-label">CONTACT</p>
+          <h2 id="contact-title">{site.company}</h2>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Adres</dt>
+              <dd>{site.address}</dd>
+            </div>
+            <div>
+              <dt>Telefoon</dt>
+              <dd>
+                <a href={`tel:${site.phone.replaceAll(" ", "")}`}>{site.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Openingsuren</dt>
+              <dd>{site.openingHours}</dd>
+            </div>
+          </dl>
+
+          <div class="contact-actions">
+            <a class="button button-primary" href={`tel:${site.phone.replaceAll(" ", "")}`}>
+              Bel voor een afspraak
+            </a>
+            <a class="text-link" href={routeUrl} target="_blank" rel="noreferrer">Route bekijken</a>
+            <a class="text-link" href={`mailto:${site.email}`}>Stuur een e-mail</a>
+          </div>
+        </div>
+
+        <form class="contact-form" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-reveal>
+          <div class="form-field">
+            <label for="name">Naam</label>
+            <input id="name" name="naam" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="phone">Telefoon</label>
+            <input id="phone" name="telefoon" type="tel" autocomplete="tel" required />
+          </div>
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label for="treatment">Gewenste behandeling</label>
+            <input id="treatment" name="gewenste behandeling" type="text" required />
+          </div>
+          <div class="form-field form-field-full">
+            <label for="message">Bericht</label>
+            <textarea id="message" name="bericht" rows="5" required></textarea>
+          </div>
+          <button class="button button-secondary form-submit" type="submit">Verstuur aanvraag</button>
+        </form>
+      </section>
     </main>
+
+    <footer class="site-footer" data-reveal>
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="Lounge Hair home">{site.company}</a>
+        <p>Persoonlijk kapsalon in Zonhoven</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footernavigatie">
+        <p>Navigatie</p>
+        {
+          navItems.map((item) => (
+            <a href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <address class="footer-contact">
+        <p>Contact</p>
+        <span>{site.address}</span>
+        <a href={`tel:${site.phone.replaceAll(" ", "")}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+
+      <div class="footer-bottom">
+        <a href="/privacy">Privacy</a>
+        <span>Copyright &copy; {new Date().getFullYear()} {site.company}</span>
+        <span>Website door BMA Studio</span>
+      </div>
+    </footer>
   </div>
 
   <script>
+    const root = document.documentElement;
     const header = document.querySelector("[data-header]");
     const toggle = document.querySelector("[data-menu-toggle]");
     const mobileNav = document.querySelector("[data-mobile-nav]");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    root.classList.add("js-enabled");
 
     const closeMenu = () => {
       if (!(toggle instanceof HTMLButtonElement) || !(mobileNav instanceof HTMLElement)) return;
@@ -208,5 +390,143 @@ const treatments = ["Knippen", "Brushing", "Kleuren", "Highlights", "Styling", "
         }
       });
     }
+
+    const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+    const imageRevealItems = Array.from(document.querySelectorAll("[data-image-reveal]"));
+
+    if (motionQuery.matches || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      imageRevealItems.forEach((item) => item.classList.add("image-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -12% 0px", threshold: 0.16 }
+      );
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+
+      const imageRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("image-visible");
+              imageRevealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.2 }
+      );
+
+      imageRevealItems.forEach((item) => imageRevealObserver.observe(item));
+    }
+
+    const anchorLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+    const sectionTargets = Array.from(document.querySelectorAll("section[id]"));
+
+    if ("IntersectionObserver" in window) {
+      const activeSectionObserver = new IntersectionObserver(
+        (entries) => {
+          const visibleEntry = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+          if (!visibleEntry) return;
+
+          const activeHref = `#${visibleEntry.target.id}`;
+          anchorLinks.forEach((link) => {
+            if (link.getAttribute("href") === activeHref) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -45% 0px", threshold: [0.15, 0.35, 0.6] }
+      );
+
+      sectionTargets.forEach((section) => activeSectionObserver.observe(section));
+    }
+
+    const formFields = Array.from(document.querySelectorAll(".form-field"));
+    const updateFieldState = (field: Element, markDirty = false) => {
+      const control = field.querySelector("input, textarea");
+
+      if (!(field instanceof HTMLElement) || !(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) {
+        return;
+      }
+
+      if (markDirty || control.value.trim().length > 0) {
+        field.classList.add("is-dirty");
+      }
+
+      const hasValue = control.value.trim().length > 0;
+      const isDirty = field.classList.contains("is-dirty");
+
+      field.classList.toggle("is-valid", hasValue && control.checkValidity());
+      field.classList.toggle("is-invalid", isDirty && !control.checkValidity());
+    };
+
+    formFields.forEach((field) => {
+      const control = field.querySelector("input, textarea");
+
+      if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return;
+
+      updateFieldState(field);
+      control.addEventListener("input", () => updateFieldState(field));
+      control.addEventListener("blur", () => updateFieldState(field, true));
+    });
+
+    const depthImages = Array.from(document.querySelectorAll(".depth-image"));
+    let ticking = false;
+
+    const updateScrollEffects = () => {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = window.scrollY / scrollable;
+
+      if (header instanceof HTMLElement) {
+        header.classList.toggle("is-scrolled", window.scrollY > 24);
+        header.style.setProperty("--scroll-progress", String(progress));
+      }
+
+      if (!motionQuery.matches && window.innerWidth > 760) {
+        depthImages.forEach((image) => {
+          const rect = image.getBoundingClientRect();
+          const midpoint = rect.top + rect.height / 2;
+          const distance = (midpoint - window.innerHeight / 2) / window.innerHeight;
+
+          if (image instanceof HTMLElement) {
+            const amount = Number(image.dataset.depth || 12);
+            const y = Math.max(amount * -1, Math.min(amount, distance * amount * -1));
+            image.style.setProperty("--depth-y", `${y}px`);
+          }
+        });
+      } else {
+        depthImages.forEach((image) => {
+          if (image instanceof HTMLElement) {
+            image.style.setProperty("--depth-y", "0px");
+          }
+        });
+      }
+
+      ticking = false;
+    };
+
+    const requestScrollEffects = () => {
+      if (ticking) return;
+
+      ticking = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    };
+
+    updateScrollEffects();
+    window.addEventListener("scroll", requestScrollEffects, { passive: true });
+    window.addEventListener("resize", requestScrollEffects);
   </script>
 </BaseLayout>
